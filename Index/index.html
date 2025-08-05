@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Analysis Dashboard - 2515 McCabe Way</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .metric-card { transition: transform 0.2s ease-in-out; }
+        .metric-card:hover { transform: translateY(-2px); }
+        .chart-container { height: 400px; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <!-- Header -->
+        <div class="gradient-bg rounded-lg p-6 mb-6 text-white">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Property Analysis Dashboard</h1>
+                    <p class="text-lg opacity-90">3505 Cadillac, Unit N1/2, Costa Mesa, CA</p>
+                    <p class="text-sm opacity-75 mt-1">Analysis Date: December 2024</p>
+                </div>
+                <div class="text-right">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <p class="text-sm font-medium">Prepared by</p>
+                        <p class="text-xl font-bold">Stephen Madigan</p>
+                        <p class="text-sm">Lee & Associates Newport Beach</p>
+                        <p class="text-xs opacity-75 mt-2">Powered by Property iQ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Metrics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <div class="bg-white rounded-lg p-6 card-shadow metric-card">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+                        <i class="fas fa-dollar-sign text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Gross Annual Rent</p>
+                        <p class="text-2xl font-bold text-gray-900">$222,000</p>
+                        <p class="text-xs text-gray-500">$18,500/month</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 card-shadow metric-card">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-red-100 text-red-600 mr-4">
+                        <i class="fas fa-chart-line-down text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Annual Expenses</p>
+                        <p class="text-2xl font-bold text-gray-900">$72,000</p>
+                        <p class="text-xs text-gray-500">$6,000/month</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 card-shadow metric-card">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Net Operating Income</p>
+                        <p class="text-2xl font-bold text-gray-900">$150,000</p>
+                        <p class="text-xs text-gray-500">Updated NOI</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 card-shadow metric-card">
+                <div class="flex items-center">
+                    <div class="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
+                        <i class="fas fa-percentage text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Expense Ratio</p>
+                        <p class="text-2xl font-bold text-gray-900">32.4%</p>
+                        <p class="text-xs text-gray-500">Updated ratio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Property Valuation Chart -->
+            <div class="bg-white rounded-lg p-6 card-shadow">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-building mr-2 text-blue-600"></i>
+                    Property Valuation by Cap Rate
+                </h3>
+                <div class="chart-container">
+                    <canvas id="valuationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Financial Breakdown -->
+            <div class="bg-white rounded-lg p-6 card-shadow">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-chart-pie mr-2 text-green-600"></i>
+                    Income vs. Expenses Breakdown
+                </h3>
+                <div class="chart-container">
+                    <canvas id="incomeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valuation Summary Table -->
+        <div class="bg-white rounded-lg p-6 card-shadow mb-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                <i class="fas fa-table mr-2 text-indigo-600"></i>
+                Updated Property Valuation Summary
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cap Rate</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Property Value</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price per SF</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Market Position</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr class="bg-green-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">7.0%</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-green-600">$2,142,857</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$446.43</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Premium Valuation</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">8.0%</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-blue-600">$1,875,000</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$390.63</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Market Standard</td>
+                        </tr>
+                        <tr class="bg-red-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">9.0%</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-red-600">$1,666,667</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$347.22</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Conservative Estimate</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Key Observations -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-white rounded-lg p-6 card-shadow">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-lightbulb mr-2 text-yellow-600"></i>
+                    Key Observations
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-arrow-up text-red-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Revised Expense Ratio:</strong> At 32.4%, this represents a more realistic expense structure for commercial properties.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-calculator text-blue-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Updated NOI:</strong> The corrected NOI of $150,000 provides a more accurate basis for valuation.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-chart-bar text-green-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Valuation Impact:</strong> The revised expenses result in property values ranging from $1.67M to $2.14M.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-balance-scale text-purple-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Market Positioning:</strong> Values now reflect more typical market conditions for similar Costa Mesa properties.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 card-shadow">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-recommendations mr-2 text-indigo-600"></i>
+                    Investment Considerations
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-search text-blue-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Market Analysis:</strong> Research recent comparable sales in Costa Mesa to validate appropriate cap rate.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-file-contract text-green-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Lease Review:</strong> Examine lease terms, escalations, and tenant creditworthiness.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-tools text-orange-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Property Condition:</strong> Factor in any deferred maintenance or capital improvements needed.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-trending-up text-red-500 mr-2 mt-1"></i>
+                        <span class="text-sm"><strong>Growth Potential:</strong> Consider future rent growth and market appreciation prospects.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-white rounded-lg p-6 card-shadow text-center">
+            <div class="flex justify-center items-center space-x-6">
+                <div>
+                    <p class="text-sm font-medium text-gray-600">Prepared by Stephen Madigan</p>
+                    <p class="text-xs text-gray-500">Lee & Associates Newport Beach</p>
+                </div>
+                <div class="h-8 w-px bg-gray-300"></div>
+                <div>
+                    <p class="text-xs text-gray-500">Powered by Property iQ</p>
+                    <p class="text-xs text-gray-400">Professional Real Estate Analysis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Property Valuation Chart
+        const ctx1 = document.getElementById('valuationChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['7% Cap Rate', '8% Cap Rate', '9% Cap Rate'],
+                datasets: [{
+                    label: 'Property Value ($)',
+                    data: [2142857, 1875000, 1666667],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(239, 68, 68, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(34, 197, 94, 1)',
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(239, 68, 68, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Value: $' + context.parsed.y.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + (value / 1000000).toFixed(1) + 'M';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Income vs Expenses Chart
+        const ctx2 = document.getElementById('incomeChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Net Operating Income', 'Operating Expenses'],
+                datasets: [{
+                    data: [150000, 72000],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(239, 68, 68, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(34, 197, 94, 1)',
+                        'rgba(239, 68, 68, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const value = context.parsed;
+                                const total = 222000;
+                                const percentage = ((value / total) * 100).toFixed(1);
+                                return context.label + ': $' + value.toLocaleString() + ' (' + percentage + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
